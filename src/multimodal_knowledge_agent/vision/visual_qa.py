@@ -25,7 +25,7 @@ class VisualQA:
         question: str,
         images: Union[ImageInput, List[ImageInput]],
         text_context: Optional[str] = None,
-        max_new_tokens: int = 384,
+        max_new_tokens: int = 256,
     ) -> str:
         if not self.vision_model.is_loaded:
             self.vision_model.load()
@@ -44,8 +44,8 @@ class VisualQA:
                 {
                     "type": "image",
                     "image": img,
-                    "min_pixels": 256 * 28 * 28,
-                    "max_pixels": 1024 * 28 * 28,
+                    "min_pixels": 128 * 28 * 28,
+                    "max_pixels": 512 * 28 * 28,
                 }
             )
 
@@ -54,10 +54,10 @@ class VisualQA:
             "If the answer cannot be determined from the visual or textual evidence, say so explicitly.",
         ]
         if text_context:
-            prompt_parts.append(f"\\nDocument Context:\\n{text_context}")
-        prompt_parts.append(f"\\nQuestion: {question}")
+            prompt_parts.append(f"\nDocument Context:\n{text_context}")
+        prompt_parts.append(f"\nQuestion: {question}")
 
-        content.append({"type": "text", "text": "\\n".join(prompt_parts)})
+        content.append({"type": "text", "text": "\n".join(prompt_parts)})
 
         messages = [{"role": "user", "content": content}]
 
@@ -77,7 +77,7 @@ class VisualQA:
             return_tensors="pt",
         ).to(model.device)
 
-        with torch.no_grad():
+        with torch.inference_mode():
             generated_ids = model.generate(
                 **inputs,
                 max_new_tokens=max_new_tokens,

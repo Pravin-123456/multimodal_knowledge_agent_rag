@@ -36,6 +36,11 @@ class MultimodalVectorStore:
         self.bm25 = BM25Okapi(tokenized)
 
     def add_document(self, doc: ProcessedDocument):
+        existing_doc_ids = {r["doc_id"] for r in self.text_records}
+        existing_doc_ids.update(r["doc_id"] for r in self.visual_records)
+        if doc.doc_id in existing_doc_ids:
+            return
+
         new_text_records: List[Dict[str, Any]] = []
         for chunk in doc.chunks:
             new_text_records.append(
@@ -135,11 +140,13 @@ class MultimodalVectorStore:
         clip_ranks = {int(idx): rank for rank, idx in enumerate(indices[0]) if idx >= 0}
 
         # 2. Text/Caption similarity ranks (uses Qwen2.5-VL's detailed diagram captions)
-        caption_hits = self.search_text_hybrid(query, top_k=max(top_k * 3, 8))
+        caption_hits = self.search_text_hybrid(query, top_k=max(top_k * 10, 30))
         path_to_vis_idx = {rec["image_path"]: i for i, rec in enumerate(self.visual_records)}
         caption_ranks: Dict[int, int] = {}
         rank_counter = 0
         for hit in caption_hits:
+            if hit.get("source_type") != "image_caption":
+                continue
             img_path = hit.get("image_path")
             if img_path and img_path in path_to_vis_idx:
                 vis_idx = path_to_vis_idx[img_path]
@@ -154,7 +161,7 @@ class MultimodalVectorStore:
             if idx in clip_ranks:
                 score += 1.0 / (60 + clip_ranks[idx])
             if idx in caption_ranks:
-                score += 2.0 / (60 + caption_ranks[idx])
+                score += 3.0 / (60 + caption_ranks[idx])
             rrf_scores[idx] = score
 
         ranked_indices = sorted(rrf_scores.keys(), key=lambda i: rrf_scores[i], reverse=True)[:top_k]

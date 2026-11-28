@@ -1,0 +1,38 @@
+[
+  {
+    "image_id": "doc_d87d482d5ae7_p3_img0",
+    "doc_id": "doc_d87d482d5ae7",
+    "doc_name": "attention-is-all-you-need-Paper.pdf",
+    "page_number": 3,
+    "image_path": "C:\\Users\\Lenovo\\OneDrive\\Desktop\\multimodal_knowledge_agent\\data\\processed\\images\\doc_d87d482d5ae7_p3_img0.png",
+    "extraction_type": "embedded",
+    "caption": "This image is a flowchart that illustrates the architecture of a Transformer model, specifically focusing on the encoder-decoder structure. Here's a detailed description of the components and their relationships:\n\n1. **Input Embedding**: This block takes the input sequence and converts it into a higher-dimensional space using an embedding layer.\n\n2. **Positional Encoding**: This block adds positional information to the input embeddings to help the model understand the order of elements in the sequence.\n\n3. **Encoder**: The encoder consists of multiple layers:\n   - **Multi-Head Attention**: This layer processes the input sequence using multi-head attention mechanisms.\n   - **Add & Norm**: This block adds the result of the multi-head attention to the input embeddings and normalizes them.\n   - **Feed Forward**: This layer applies a feed-forward network to the normalized output from the previous layer.\n   - **Add & Norm**: This block adds the result of the feed-forward network to the output of the previous layer and normalizes it.\n\n4. **Decoder**: The decoder also consists of multiple layers:\n   - **Masked Multi-Head Attention**: This layer processes the output of the encoder and uses masked multi-head attention mechanisms to ensure that the decoder only attends to relevant parts of the input sequence.\n   - **"
+  },
+  {
+    "image_id": "doc_d87d482d5ae7_p4_img0",
+    "doc_id": "doc_d87d482d5ae7",
+    "doc_name": "attention-is-all-you-need-Paper.pdf",
+    "page_number": 4,
+    "image_path": "C:\\Users\\Lenovo\\OneDrive\\Desktop\\multimodal_knowledge_agent\\data\\processed\\images\\doc_d87d482d5ae7_p4_img0.png",
+    "extraction_type": "embedded",
+    "caption": "This image is a diagram of a neural network architecture, specifically focusing on the Scaled Dot-Product Attention mechanism used in transformer models. Here's a detailed description of the components and their relationships:\n\n1. **Input Layers**:\n   - There are three linear layers labeled as \"Linear\" at the bottom of the diagram.\n   - These linear layers take input vectors \\( V \\), \\( K \\), and \\( Q \\) as inputs.\n\n2. **Attention Mechanism**:\n   - The Scaled Dot-Product Attention mechanism is placed above the linear layers.\n   - This mechanism takes the outputs from the linear layers as input and processes them to compute attention weights.\n\n3. **Concatenation Layer**:\n   - After the Scaled Dot-Product Attention mechanism, there is a yellow-colored layer labeled \"Concat.\"\n   - This layer concatenates the output of the attention mechanism with the original input vectors \\( V \\), \\( K \\), and \\( Q \\).\n\n4. **Output Layer**:\n   - The concatenated output from the Concat layer is fed into another linear layer labeled \"Linear.\"\n   - This final linear layer produces the final output \\( h \\).\n\nThe diagram illustrates the flow of information through the network, showing how the input vectors \\( V \\),"
+  },
+  {
+    "image_id": "doc_d87d482d5ae7_p4_img1",
+    "doc_id": "doc_d87d482d5ae7",
+    "doc_name": "attention-is-all-you-need-Paper.pdf",
+    "page_number": 4,
+    "image_path": "C:\\Users\\Lenovo\\OneDrive\\Desktop\\multimodal_knowledge_agent\\data\\processed\\images\\doc_d87d482d5ae7_p4_img1.png",
+    "extraction_type": "embedded",
+    "caption": "This image is a flowchart that illustrates the steps involved in a matrix multiplication operation, commonly used in machine learning and deep learning algorithms. The flowchart is structured with various labeled boxes connected by arrows, indicating the sequence of operations.\n\n1. **MatMul (Matrix Multiplication)**: This is the first step in the process. It involves multiplying two matrices, typically represented as \\( Q \\) and \\( K \\), to produce a new matrix \\( V \\).\n\n2. **Scale**: After the MatMul operation, there is an optional scaling step indicated by \"Mask (opt.)\". This step scales the resulting matrix \\( V \\) by a factor determined by the mask value.\n\n3. **SoftMax**: The scaled matrix \\( V \\) is then passed through a SoftMax function, which is often used in neural networks for converting scores into probabilities.\n\n4. **MatMul (Repeat)**: The output of the SoftMax function is then multiplied again by another matrix, typically represented as \\( V \\). This step is repeated because the SoftMax function might be applied multiple times in different layers of a neural network.\n\nThe flowchart uses different colors to distinguish between the different operations:\n- **MatMul** and **MatMul (Repeat)** are both shown in purple."
+  },
+  {
+    "image_id": "doc_d87d482d5ae7_p9_render",
+    "doc_id": "doc_d87d482d5ae7",
+    "doc_name": "attention-is-all-you-need-Paper.pdf",
+    "page_number": 9,
+    "image_path": "C:\\Users\\Lenovo\\OneDrive\\Desktop\\multimodal_knowledge_agent\\data\\processed\\images\\doc_d87d482d5ae7_p9_render.png",
+    "extraction_type": "page_render",
+    "caption": "The image is a scanned document containing a table and a section of text. The table is titled \"Table 3: Variations on the Transformer architecture.\" It lists different configurations of the Transformer model with varying parameters such as \\( N \\), \\( d_{\\text{model}} \\), \\( d_{\\text{ff}} \\), \\( h \\), \\( d_k \\), \\( d_v \\), \\( P_{\\text{dropout}} \\), \\( \\epsilon_s \\), and train steps. Each row represents a different configuration, and the columns provide metrics like PPL (dev), BLEU (dev), and number of parameters.\n\nHere's a breakdown of the table:\n\n- **Column Headers**:\n  - \\( N \\): Number of layers.\n  - \\( d_{\\text{model}} \\): Model dimensionality.\n  - \\( d_{\\text{ff}} \\): Dimensionality of feed-forward layers.\n  - \\( h \\): Number of hidden units.\n  - \\( d_k \\) and \\( d_v \\): Key and value dimensions.\n  - \\( P_{\\text{dropout}} \\): Dropout probability.\n  - \\( \\epsilon_s \\): Step size for training.\n  - Train steps: Number of training steps."
+  }
+]

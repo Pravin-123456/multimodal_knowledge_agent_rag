@@ -18,7 +18,7 @@ class ImageCaptioner:
             "Describe this image in detail. If it is a diagram, chart, or screenshot, "
             "identify its components, labels, relationships, and key data points."
         ),
-        max_new_tokens: int = 256,
+        max_new_tokens: int = 128,
     ) -> str:
         if not self.vision_model.is_loaded:
             self.vision_model.load()
@@ -37,8 +37,8 @@ class ImageCaptioner:
                     {
                         "type": "image",
                         "image": image,
-                        "min_pixels": 256 * 28 * 28,
-                        "max_pixels": 1024 * 28 * 28,
+                        "min_pixels": 128 * 28 * 28,
+                        "max_pixels": 512 * 28 * 28,
                     },
                     {"type": "text", "text": prompt},
                 ],
@@ -61,7 +61,7 @@ class ImageCaptioner:
             return_tensors="pt",
         ).to(model.device)
 
-        with torch.no_grad():
+        with torch.inference_mode():
             generated_ids = model.generate(
                 **inputs,
                 max_new_tokens=max_new_tokens,

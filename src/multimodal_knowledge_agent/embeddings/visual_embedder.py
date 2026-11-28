@@ -45,16 +45,24 @@ class VisualEmbedder:
         raise TypeError(f"Unsupported model output type: {type(output)}")
 
     @torch.inference_mode()
-    def embed_images(self, image_paths: List[Union[str, Path]]) -> np.ndarray:
+    def embed_images(
+        self, image_paths: List[Union[str, Path]], batch_size: int = 16
+    ) -> np.ndarray:
         if not image_paths:
             return np.empty((0, self.dimension), dtype="float32")
         self.load()
 
-        pil_images = [Image.open(p).convert("RGB") for p in image_paths]
-        inputs = self.processor(images=pil_images, return_tensors="pt", padding=True).to(self.device)
-        features = self._extract_tensor(self.model.get_image_features(**inputs))
-        features = torch.nn.functional.normalize(features, p=2, dim=-1)
-        return features.cpu().numpy().astype("float32")
+        all_features = []
+        for i in range(0, len(image_paths), batch_size):
+            batch_paths = image_paths[i : i + batch_size]
+            pil_images = [Image.open(p).convert("RGB") for p in batch_paths]
+            inputs = self.processor(
+                images=pil_images, return_tensors="pt", padding=True
+            ).to(self.device)
+            features = self._extract_tensor(self.model.get_image_features(**inputs))
+            features = torch.nn.functional.normalize(features, p=2, dim=-1)
+            all_features.append(features.cpu().numpy().astype("float32"))
+        return np.vstack(all_features)
 
     @torch.inference_mode()
     def embed_text_query(self, query: str) -> np.ndarray:

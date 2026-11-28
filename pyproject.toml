@@ -22,7 +22,8 @@ dependencies = [
     "rank-bm25>=0.2.2",
     "scikit-learn>=1.9.1",
     "sentence-transformers>=6.3.0",
-    "torch>=2.15.0",
+    "torch>=2.11.0,<2.12",
+    "torchvision>=0.26.0,<0.27",
     "transformers>=5.24.1",
 ]
 
@@ -32,3 +33,12 @@ multimodal-knowledge-agent = "multimodal_knowledge_agent:main"
 [build-system]
 requires = ["uv_build>=0.12.17,<0.13.0"]
 build-backend = "uv_build"
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128", marker = "sys_platform == 'win32'" }
+torchvision = { index = "pytorch-cu128", marker = "sys_platform == 'win32'" }
