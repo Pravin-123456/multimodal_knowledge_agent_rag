@@ -1,0 +1,16 @@
+torch
+transformers
+accelerate
+qwen-vl-utils
+pillow
+bitsandbytes
+pydantic
+pymupdf
+numpy
+faiss-cpu
+rank-bm25
+sentence-transformers
+scikit-learn
+joblib
+langgraph
+gradio
